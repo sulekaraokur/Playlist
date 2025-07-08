@@ -13,15 +13,29 @@
         <div class="song-artist">{{ recommendedSong.artist }}</div>
         <!-- YENİ SATIR -->
         <div class="suggestion-actions-row">
-          <a [href]="recommendedSong.url" target="_blank" rel="noopener" class="listen-btn">
-            <mat-icon>headphones</mat-icon> Listen
-          </a>
-          <button mat-stroked-button color="primary" class="add-btn"
-            (click)="addRecommendedSongToPlaylist()"
-            [disabled]="isSongInActivePlaylist(recommendedSong)">
-            + Add to My Playlist
-          </button>
-        </div>
+  <!-- Dinleme butonu -->
+  <a
+    [href]="recommendedSong.url"
+    target="_blank"
+    rel="noopener"
+    class="listen-btn"
+  >
+    <mat-icon>headphones</mat-icon>
+    Listen
+  </a>
+
+  <!-- Playlist ekleme butonu (dialog açacak) -->
+  <button
+    mat-stroked-button
+    color="primary"
+    class="add-btn"
+    (click)="addRecommendedSongToPlaylist()"
+    [disabled]="addedRecommendedSong"
+  >
+    + Add to My Playlist
+  </button>
+</div>
+
       </div>
     </ng-container>
     <ng-template #noSong>
@@ -29,7 +43,7 @@
     </ng-template>
   </div>
   <div class="actions-row">
-    <a routerLink="/add" class="action-btn">Add Your Songs→</a>
-    <a routerLink="/songs" class="action-btn secondary">Display All Songs →</a>
+    <a routerLink="/add" class="action-btn">Add Your Songs</a>
+    <a routerLink="/songs" class="action-btn secondary">Display All Playlists </a>
   </div>
 </div>

@@ -8,16 +8,19 @@
     <button mat-icon-button class="playlist-delete-btn" (click)="deletePlaylist(playlist.id)" aria-label="Sil">
       <mat-icon>delete</mat-icon>
     </button>
-   <img class="playlist-cover"
-     [src]="
-       playlist.coverUrl && playlist.coverUrl.trim() !== ''
-         ? playlist.coverUrl
-         : (playlist.songs.length > 0
-              ? playlist.songs[0].coverUrl || 'assets/default-cover.jpg'
-              : 'assets/default-cover.jpg'
-           )
-     "
-     alt="Playlist Cover" />
+   <img 
+  class="playlist-cover"
+  [src]="
+    playlist.coverUrl && playlist.coverUrl.trim() !== ''
+      ? playlist.coverUrl
+      : (playlist.songs.length > 0
+            ? playlist.songs[0].coverUrl || 'assets/default-cover.jpg'
+            : 'assets/default-cover.jpg'
+        )
+  "
+  (error)="setDefaultPlaylistCover($event)"
+  alt="Playlist Cover"
+/>
     <mat-card-title>{{ playlist.name }}</mat-card-title>
     <mat-card-content>
       {{ playlist.description }}

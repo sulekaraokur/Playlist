@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SharedPlaylistPage } from './shared-playlist-page';
+import { Sidebar } from './sidebar';
 
-describe('SharedPlaylistPage', () => {
-  let component: SharedPlaylistPage;
-  let fixture: ComponentFixture<SharedPlaylistPage>;
+describe('Sidebar', () => {
+  let component: Sidebar;
+  let fixture: ComponentFixture<Sidebar>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SharedPlaylistPage]
+      imports: [Sidebar]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(SharedPlaylistPage);
+    fixture = TestBed.createComponent(Sidebar);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

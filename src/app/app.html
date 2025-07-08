@@ -1,1 +1,8 @@
-<!-- <router-outlet></router-outlet> -->
+<app-navbar 
+  (menuClick)="sidebarOpen = true" 
+  [hideMenu]="sidebarOpen">
+</app-navbar>
+<app-sidebar *ngIf="sidebarOpen" (close)="sidebarOpen = false"></app-sidebar>
+<div [style.marginLeft]="sidebarOpen ? '220px' : '0'">
+  <router-outlet></router-outlet>
+</div>

@@ -1,0 +1,24 @@
+<aside class="sidebar">
+  <!-- Sidebar'ı kapatacak çarpı butonu -->
+  <button mat-icon-button class="close-btn" (click)="close.emit()">
+    <mat-icon>close</mat-icon>
+  </button>
+  
+  <div class="logo">
+    <mat-icon>headphones</mat-icon>
+    <span>Your Playlist</span>
+  </div>
+  
+  <nav>
+    <a routerLink="/" routerLinkActive="active"><mat-icon>home</mat-icon> Home</a>
+    <a routerLink="/favorites" routerLinkActive="active"><mat-icon>favorite</mat-icon> Favorites</a>
+    <a routerLink="/add" routerLinkActive="active"><mat-icon>queue_music</mat-icon> Add Song</a>
+    <a routerLink="/songs" routerLinkActive="active"><mat-icon>library_music</mat-icon> Playlists</a>
+  </nav>
+
+  <div class="theme-toggle">
+    <mat-slide-toggle [checked]="isDark" (change)="toggleTheme($event.checked!)">
+      Dark Mode
+    </mat-slide-toggle>
+  </div>
+</aside>

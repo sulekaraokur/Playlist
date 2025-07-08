@@ -86,14 +86,18 @@ clearActivePlaylist() {
 }
 
 getAllFavoriteSongs(): Song[] {
-  // Tüm playlistlerdeki favori şarkıları döndür.
-  let favs: Song[] = [];
-  for (const playlist of this.playlists) {
-    favs.push(...playlist.songs.filter(song => song.isFavorite));
+  const allFavorites = this.getAllPlaylists()
+    .flatMap(pl => pl.songs.filter(song => song.isFavorite));
+  // title + artist bazında tekilleştir:
+  const uniqueFavorites = new Map<string, Song>();
+  for (const song of allFavorites) {
+    const key = (song.title + '-' + song.artist).toLowerCase();
+    if (!uniqueFavorites.has(key)) {
+      uniqueFavorites.set(key, song);
+    }
   }
-  return favs;
+  return Array.from(uniqueFavorites.values());
 }
-
 // Playlist ve şarkı id ile favori kaldır
 removeFromFavorites(songId: number) {
   for (const playlist of this.playlists) {

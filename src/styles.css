@@ -2,15 +2,156 @@ body {
   min-height: 100vh;
   margin: 0;
   background: linear-gradient(120deg, #bd77ae 0%, #d5e3e9 100%);
-  /* #283593 -> Material Indigo, #ff8a65 -> Material Deep Orange */
-  background-attachment: fixed;
   font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-}
-mat-card {
-  box-shadow: 0 4px 28px 2px rgba(0,0,0,.08), 0 1.5px 6px 1.5px rgba(100,0,80,.12);
-  border-radius: 20px;
-  background: rgba(255,255,255,0.94);
+  --bg-darkest: #181120;
+  --bg-dark: #222036;
+  --bg-dark-card: #251c2f;
+  --bg-dark-sidebar: #201a25;
+  --accent-pink: #b05a8a;
+  --accent-pink-soft: #c479a6;
+  --accent-grey: #b5b3c3;
+  --text-light: #f5e6ff;
+  --text-dim: #d8bfd8;
 }
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+body.dark-mode {
+  background: linear-gradient(135deg, var(--bg-darkest) 68%, #2c1830 100%);
+  color: var(--text-light);
+}
+
+/* Sidebar */
+.sidebar {
+  background: #fff0f7;
+  transition: background 0.3s;
+}
+body.dark-mode .sidebar {
+  background: var(--bg-dark-sidebar);
+  box-shadow: 3px 0 32px #2c183080;
+}
+
+/* Mood Card ve Kartlar */
+.mood-card,
+mat-card,
+.playlist-header {
+  transition: background 0.3s, color 0.3s;
+}
+body.light-mode .mood-card {
+  background: linear-gradient(135deg, #fbefff 70%, #e2f1ff 100%);
+}
+body.dark-mode .mood-card,
+body.dark-mode mat-card,
+body.dark-mode .playlist-header {
+  background: linear-gradient(135deg, var(--bg-dark-card) 60%, #2b1536 100%);
+  color: var(--text-light);
+  box-shadow: 0 3px 22px #0d001040;
+  border: 1.5px solid #241a33;
+}
+
+/* Buttonlar ve Accent */
+body.dark-mode .mat-button,
+body.dark-mode .mat-raised-button,
+body.dark-mode a {
+  color: var(--accent-pink-soft) !important;
+  background: none !important;
+}
+body.dark-mode .mat-raised-button,
+body.dark-mode .playlist-card .mat-raised-button {
+  background: var(--accent-pink-soft) !important;
+  color: #fff !important;
+  border-radius: 12px;
+}
+body.dark-mode .mat-raised-button:hover {
+  background: var(--accent-pink) !important;
+}
+
+/* Başlıklar */
+body.dark-mode .playlist-title,
+body.dark-mode .logo,
+body.dark-mode h2,
+body.dark-mode h1 {
+  color: var(--accent-grey) !important;
+}
+
+/* Inputlar ve Formlar */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode .mat-form-field-infix {
+  background: #23182e;
+  color: var(--text-light);
+  border-radius: 8px;
+  border: 1px solid #312140;
+}
+
+/* Scrollbar Koyu Modda */
+body.dark-mode ::-webkit-scrollbar {
+  width: 10px;
+  background: #22182c;
+}
+body.dark-mode ::-webkit-scrollbar-thumb {
+  background: #31203d;
+  border-radius: 10px;
+}
+
+body.dark-mode .mat-icon,
+body.dark-mode mat-icon {
+  color: var(--accent-pink-soft) !important;
+}
+
+body.dark-mode .theme-toggle {
+  background: none;
+}
+
+/* Linkler ve Aktif Nav */
+body.dark-mode nav a.active, 
+body.dark-mode nav a:hover {
+  background: linear-gradient(90deg, var(--accent-pink) 50%, #25142a 100%);
+  color: #fff !important;
+}
+
+/* Mat Toolbar (navbar) */
+body.dark-mode mat-toolbar,
+body.dark-mode .mat-toolbar {
+  background: #211429 !important;
+  color: var(--text-light) !important;
+  box-shadow: 0 2px 12px #180e1988;
+}
+
+body.dark-mode .mat-slide-toggle-thumb {
+  background: var(--accent-pink) !important;
+}
+
+body.dark-mode .spacer {
+  flex: 1 1 auto;
+}
+
+/* Kart içi metinler */
+body.dark-mode .song-title,
+body.dark-mode .song-artist,
+body.dark-mode .song-meta {
+  color: var(--text-dim) !important;
+}
+
+
+/* src/styles.css */
+body.dark-mode .suggestion-actions-row .listen-btn,
+body.dark-mode .suggestion-actions-row .listen-btn:visited {
+  background: #7f5df4 !important;
+  color: #fff !important;
+  border-color: gray !important;
+}
+
+body.dark-mode .suggestion-actions-row .listen-btn:hover {
+  background: #f54bc7 !important;
+  color: #fff !important;
+}
+
+
+body.dark-mode .song-card .favorite-btn.active .mat-icon {
+  color: #f39c12 !important;
+  text-shadow: 0 2px 8px #f4dd9e85 !important;
+}
+
+/* Dark mode’da favori değilse gri, ama !important ile zorla */
+body.dark-mode .song-card .favorite-btn .mat-icon {
+  color: #bbb !important;
+}

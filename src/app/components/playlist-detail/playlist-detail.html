@@ -37,7 +37,12 @@
       </div>
     </div>
     <div class="playlist-info">
-      <div class="playlist-title">{{ playlist!.name }}</div>
+      <div class="playlist-title">
+            {{ playlist!.name }}
+    <button mat-icon-button (click)="openRenameDialog()" class="edit-title-btn" aria-label="Rename playlist">
+    <mat-icon>edit</mat-icon>
+    </button>
+      </div>
       <div class="playlist-description">{{ playlist!.description }}</div>
       <div class="playlist-meta">
         <mat-icon inline>library_music</mat-icon>
@@ -46,36 +51,46 @@
     </div>
   </div>
 
-  <!-- Şarkı listesi -->
-  <div class="song-grid">
-    <mat-card *ngFor="let song of playlist?.songs" class="song-card">
-      <img [src]="song.coverUrl || 'assets/default-cover.png'" class="song-cover" alt="Cover" />
-     
-      <button mat-icon-button class="delete-btn" (click)="deleteSong(song.id)">
-        <mat-icon>delete</mat-icon>
-      </button>
-      <div class="song-title">{{ song.title }}</div>
-      <div class="song-artist">{{ song.artist }}</div>
-      <div class="song-meta">{{ song.duration }}</div>
-       <button mat-icon-button 
-              class="favorite-btn" 
-              [class.active]="song.isFavorite"
-              (click)="toggleFavorite(song)">
-        <mat-icon>{{ song.isFavorite ? 'star' : 'star_border' }}</mat-icon>
-      </button>
-    </mat-card>
-  </div>
+ <!-- Şarkı listesi drag-drop ile -->
+<div
+  class="song-grid"
+  cdkDropList
+  (cdkDropListDropped)="drop($event)"
+>
+  <mat-card *ngFor="let song of playlist?.songs; let i = index" cdkDrag
+    class="song-card"
+  >
+    <img 
+      [src]="song.coverUrl || 'assets/default-cover.jpg'" 
+      (error)="setDefaultSongCover($event)" 
+      class="song-cover" alt="Cover"
+    />
+    <button mat-icon-button class="delete-btn" (click)="deleteSong(song.id)">
+      <mat-icon>delete</mat-icon>
+    </button>
+    <div class="song-title">{{ song.title }}</div>
+    <div class="song-artist">{{ song.artist }}</div>
+    <div class="song-meta">{{ song.duration }}</div>
+    <button mat-icon-button 
+            class="favorite-btn" 
+            [class.active]="song.isFavorite"
+            (click)="toggleFavorite(song)">
+      <mat-icon>{{ song.isFavorite ? 'star' : 'star_border' }}</mat-icon>
+    </button>
+  </mat-card>
+</div>
+
 
   <div *ngIf="(playlist?.songs?.length || 0) === 0" class="emptyPage">
-    <span>Henüz bu playlist’te şarkı yok! 🎵</span>
+    <span>There is no song here! 🎵</span>
     <br>
-    <a routerLink="/add" class="add-song-link">Şarkı ekle →</a>
+    <a routerLink="/add" class="add-song-link">Add a Song →</a>
   </div>
 </ng-container>
 
 <ng-template #notFound>
   <div class="not-found">
     <mat-icon>error_outline</mat-icon>
-    <span>Playlist bulunamadı.</span>
+    <span>Playlist couldn't found.</span>
   </div>
 </ng-template>

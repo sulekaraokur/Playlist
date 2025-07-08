@@ -7,7 +7,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { Router, RouterLink } from '@angular/router';
 import { Playlist } from '../../models/playlist';
-
+import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   standalone: true,
@@ -26,7 +27,7 @@ export class PlaylistList {
   songs: Song[] = [];
   playlists:Playlist[] = [];
 
-  constructor(private playlistService: PlaylistService) {}
+  constructor(private playlistService: PlaylistService, private dialog:MatDialog) {}
 
   ngDoCheck() {
     const playlistId = localStorage.getItem('activePlaylistId');
@@ -54,9 +55,29 @@ export class PlaylistList {
   ngOnInit() {
   this.playlists = this.playlistService.getAllPlaylists();
 }
+
+
 deletePlaylist(playlistId: string) {
-  this.playlistService.deletePlaylist(playlistId);
-  // Listeyi güncelle
-  this.playlists = this.playlistService.getAllPlaylists();
+  const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+    width: '400px',
+    data: {
+      title: 'Delete Playlist?',
+      message: 'Are you sure you want to delete this playlist? This action cannot be undone.'
+    }
+  });
+
+  dialogRef.afterClosed().subscribe(result => {
+    if (result) {
+      this.playlistService.deletePlaylist(playlistId);
+      this.playlists = this.playlistService.getAllPlaylists(); // n
+      // <-- Listenin güncellenmesi önemli!
+    }
+  });
+}
+
+
+
+setDefaultPlaylistCover(event: Event) {
+  (event.target as HTMLImageElement).src = 'assets/default-cover.jpg';
 }
 }

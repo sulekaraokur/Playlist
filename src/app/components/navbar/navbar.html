@@ -1,8 +1,20 @@
-<mat-toolbar color="primary"> 
- <span class="mat-title" routerLink="/" style="cursor: pointer;"><mat-icon>headphones</mat-icon> Your Playlist</span>
+<mat-toolbar color="primary">
+  <button mat-icon-button (click)="menuClick.emit()" class="menu-btn">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="mat-title" routerLink="/" style="cursor: pointer;">
+   <div class="logo">
+    <mat-icon>headphones</mat-icon>
+    <span>Your Playlist</span>
+  </div>
+  </span>
   <span class="spacer"></span>
-  <a mat-button routerLink="/"><mat-icon>home</mat-icon>Home Page</a>
-  <a mat-button routerLink="/add"><mat-icon>add</mat-icon>Add a New Song</a>
-  <a mat-button routerLink="/songs"><mat-icon>list</mat-icon>All Songs</a>
-  <a mat-button routerLink="/favorites"><mat-icon>favorite</mat-icon>Favorites</a>
+  <ng-container  *ngIf="!hideMenu">
+    <div class="nav-links">
+    <a mat-button routerLink="/"><mat-icon>home</mat-icon>Home Page</a>
+    <a mat-button routerLink="/add"><mat-icon>add</mat-icon>Add a New Song</a>
+    <a mat-button routerLink="/songs"><mat-icon>list</mat-icon>All Playlists</a>
+    <a mat-button routerLink="/favorites"><mat-icon>favorite</mat-icon>Favorites</a>
+    </div>
+  </ng-container>
 </mat-toolbar>

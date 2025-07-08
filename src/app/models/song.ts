@@ -5,4 +5,5 @@ export interface Song {
   duration: string; 
   coverUrl: string; // albüm kapağı için resim URL
   isFavorite: boolean;
+ 
 }

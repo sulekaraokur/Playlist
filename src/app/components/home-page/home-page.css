@@ -1,3 +1,13 @@
+body.dark-mode .listen-btn:disabled,
+body.dark-mode .listen-btn:disabled:hover,
+body.dark-mode .listen-btn:disabled:focus {
+  background: #eaeaea !important;
+  color: #bbb !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  border: 1px solid #ccc !important;
+}
+
 .mood-card {
   margin: 56px auto;
   max-width: 700px;
@@ -125,7 +135,10 @@
 .listen-btn:hover {
   background: #f54bc7;
   color: #fff;
-}.add-btn {
+
+}
+
+.add-btn {
   border:1px solid gray;
   margin-top: 9px;
   display: inline-flex;
@@ -170,3 +183,25 @@
   color: #fff;
   border-radius: 9px;
 }
+.add-btn:disabled,
+.add-btn:disabled:hover,
+.add-btn:disabled:focus {
+  background: #eaeaea !important;
+  color: #bbb !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  border: 1px solid #ccc !important;
+  /* Hover gölgesini veya başka efekti sıfırla */
+}
+
+body.dark-mode .listen-btn {
+  background: #7f5df4 !important;
+  color: #fff !important;
+}
+
+body.dark-mode .listen-btn:hover {
+  background: #f54bc7 !important;
+  color: #fff !important;
+}
+
+/* Dark mode’da disabled hali de add-btn ile aynı olsun */

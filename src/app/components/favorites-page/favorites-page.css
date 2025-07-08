@@ -168,3 +168,66 @@
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-20px); }
 }
+
+/* Sürüklenen kart canlı, scale ve shadow ile */
+.song-card.cdk-drag-preview {
+  box-shadow: 0 16px 48px #e75492cc, 0 0 0 3px #ff7ca8;
+  border: 2.5px solid #ff7ca8;
+  opacity: 1;
+  background: #fff5fc;
+  transform: scale(1.06) rotate(-2deg);
+  z-index: 1000;
+  transition: box-shadow 0.09s, transform 0.09s;
+}
+
+/* Sürüklenen yerde çıkan placeholder */
+.song-card.cdk-drag-placeholder {
+  background: #ffe6f5 !important;
+  border: 2px dashed #e75492;
+  opacity: 0.35;
+  min-height: 60px;
+  transition: none;
+}
+
+/* Kart sürüklenmeye hazırken hover efekti */
+.song-card.cdk-drag {
+  cursor: grab;
+  transition: box-shadow 0.14s;
+}
+.song-card.cdk-drag:active {
+  cursor: grabbing;
+}
+
+/* DARK MODE - Drag preview ve placeholder stilleri */
+body.dark-mode .song-card.cdk-drag-preview {
+  background: #25172b;
+  border: 2.5px solid #b05a8a;
+  box-shadow: 0 18px 64px #b05a8acc, 0 0 0 3px #e75492;
+}
+
+body.dark-mode .song-card.cdk-drag-placeholder {
+  background: #342242 !important;
+  border: 2px dashed #c479a6;
+}
+
+
+.song-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 22px;
+}
+
+
+.drag-handle {
+  cursor: grab;
+  margin-right: 6px;
+  color: #e75492;
+  opacity: 0.8;
+  transition: color 0.14s;
+}
+.song-card:hover .drag-handle {
+  color: #b05a8a;
+  opacity: 1;
+}
+
