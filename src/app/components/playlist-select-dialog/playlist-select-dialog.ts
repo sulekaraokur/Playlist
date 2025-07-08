@@ -39,7 +39,7 @@ import { MatIcon } from '@angular/material/icon';
     <mat-dialog-actions align="start">
       <button mat-button (click)="createNew()">  
         <mat-icon>playlist_add</mat-icon>
-        Yeni Playlist Oluştur
+        Create a new playlist
       </button>
     </mat-dialog-actions>
 

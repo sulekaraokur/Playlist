@@ -53,7 +53,7 @@ export class PlaylistForm {
     private snackBar: MatSnackBar,
     private dialog: MatDialog
   ) {
-    this.playlists = this.playlistService.getAllPlaylists(); // Servisinde böyle bir method yoksa eklemelisin!
+    this.playlists = this.playlistService.getAllPlaylists();
   }
 
   openCreatePlaylistDialog() {
@@ -61,7 +61,7 @@ export class PlaylistForm {
   dialogRef.afterClosed().subscribe(result => {
     if (result) {
       this.playlistService.createPlaylist(result.name, result.description);
-      this.playlists = this.playlistService.getAllPlaylists(); // <-- DİZİYİ BAŞTAN AL, PUSH YAPMA!
+      this.playlists = this.playlistService.getAllPlaylists(); 
       // Yeni eklenen playlist'i otomatik seçmek için:
       const last = this.playlists[this.playlists.length - 1];
       this.selectedPlaylistId = last?.id || null;

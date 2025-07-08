@@ -32,8 +32,8 @@
           placeholder="Image URL..."
           class="cover-url-input"
         />
-        <button mat-button color="primary" (click)="updateCoverUrl()">Kaydet</button>
-        <button mat-button color="warn" (click)="editingCover=false">İptal</button>
+        <button mat-button color="primary" (click)="updateCoverUrl()">Save</button>
+        <button mat-button color="warn" (click)="editingCover=false">Cancel</button>
       </div>
     </div>
     <div class="playlist-info">
@@ -46,7 +46,7 @@
       <div class="playlist-description">{{ playlist!.description }}</div>
       <div class="playlist-meta">
         <mat-icon inline>library_music</mat-icon>
-        {{ playlist!.songs.length || 0 }} şarkı
+        {{ playlist!.songs.length || 0 }} Song
       </div>
     </div>
   </div>
