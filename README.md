@@ -1,59 +1,76 @@
 # Playlist
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.2.
+A music playlist web app built with **Angular 20** and **Angular Material** during my web development internship at HeyTechnology (summer 2025).
 
-## Development server
+Users can browse mood-based song recommendations, create their own playlists, add songs to them, and keep a list of favourites. All data is saved in the browser, so playlists persist between visits.
 
-To start a local development server, run:
+<!-- Add a screenshot here: save one as docs/screenshot.png and uncomment the next line -->
+<!-- ![Playlist home page](docs/screenshot.png) -->
 
-```bash
-ng serve
+## Features
+
+- **Mood-based recommendations:** the home page groups songs by mood (happy, chill, sad) with cover art, duration and a link to listen
+- **Playlist management:** create, rename and delete playlists, each with an optional description
+- **Add to playlist:** pick a target playlist from a dialog when adding a song
+- **Playlist detail page:** view and remove the songs in a playlist
+- **Favourites:** mark songs as favourites and see them on one page, with duplicates across playlists merged
+- **Persistent data:** playlists and the active playlist are stored in `localStorage`
+
+## Tech stack
+
+| Area | Used |
+| --- | --- |
+| Framework | Angular 20 (standalone components) |
+| Language | TypeScript |
+| UI | Angular Material (dialogs, snack bars, icons), CSS |
+| Routing | Angular Router |
+| State and storage | Injectable service + browser `localStorage` |
+| Testing | Karma + Jasmine (component spec files) |
+
+## Project structure
+
+```
+src/app/
+├── components/
+│   ├── home-page/                 # mood-based recommendations
+│   ├── playlist-list/             # all songs
+│   ├── playlist-detail/           # single playlist view (/playlist/:id)
+│   ├── favorites-page/            # favourite songs
+│   ├── playlist-form/             # add a song
+│   ├── navbar/, sidebar/          # layout
+│   └── *-dialog/                  # create, rename, select and confirm dialogs
+├── models/                        # Playlist and Song interfaces
+├── services/playlist.service.ts   # playlist logic and persistence
+└── app.routes.ts                  # routes
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Routes
 
-## Code scaffolding
+| Path | Page |
+| --- | --- |
+| `/` | Home with recommendations |
+| `/songs` | All songs |
+| `/favorites` | Favourites |
+| `/add` | Add a song |
+| `/playlist/:id` | Playlist detail |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Running locally
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Requirements: Node.js 20+ and npm.
 
 ```bash
-ng build
+git clone https://github.com/sulekaraokur/Playlist.git
+cd Playlist
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Then open http://localhost:4200.
 
-## Running unit tests
+Run the unit tests with `npm test`.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## What I'd improve next
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Move storage from `localStorage` to a backend API so playlists can be shared between users
+- Add search and sorting within playlists
+- Expand unit test coverage for `PlaylistService`
